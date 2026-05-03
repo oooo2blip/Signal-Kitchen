@@ -99,25 +99,61 @@ class InputHandler:
         Returns:
             tuple: (是否匹配, 匹配的数量)
         """
-        order_sequence = order.get_symbol_sequence()
+        from order import OrderType
+        
         input_length = len(self._input_sequence)
         
         if input_length == 0:
             return (True, 0)
         
-        # 只检查最近的输入
-        match_count = 0
-        for i in range(min(input_length, len(order_sequence))):
-            input_key = self._input_sequence[i]
-            input_symbol = rule_manager.get_symbol_for_key(input_key)
-            if input_symbol == order_sequence[i]:
-                match_count += 1
-            else:
-                # 部分匹配中断，返回已匹配的数量
-                return (False, match_count)
+        # 根据订单类型获取实际序列
+        order_type = order.get_order_type()
         
-        # 完全匹配或部分匹配到输入长度
-        return (True, match_count)
+        if order_type == OrderType.BRANCH:
+            # 分支订单：检查两个分支，取最优匹配
+            branch_options = order.get_branch_options()
+            if not branch_options:
+                return (True, 0)
+            
+            best_match_count = 0
+            best_is_match = True
+            
+            for branch in branch_options:
+                match_count = 0
+                is_match = True
+                
+                for i in range(min(input_length, len(branch))):
+                    input_key = self._input_sequence[i]
+                    input_symbol = rule_manager.get_symbol_for_key(input_key)
+                    if input_symbol == branch[i]:
+                        match_count += 1
+                    else:
+                        is_match = False
+                        break
+                
+                # 更新最优匹配
+                if match_count > best_match_count or (match_count == best_match_count and is_match):
+                    best_match_count = match_count
+                    best_is_match = is_match
+            
+            return (best_is_match, best_match_count)
+        
+        else:
+            # 其他订单类型：使用实际序列
+            actual_sequence = order.get_actual_sequence()
+            
+            match_count = 0
+            for i in range(min(input_length, len(actual_sequence))):
+                input_key = self._input_sequence[i]
+                input_symbol = rule_manager.get_symbol_for_key(input_key)
+                if input_symbol == actual_sequence[i]:
+                    match_count += 1
+                else:
+                    # 部分匹配中断，返回已匹配的数量
+                    return (False, match_count)
+            
+            # 完全匹配或部分匹配到输入长度
+            return (True, match_count)
     
     def get_symbol_sequence(self, rule_manager):
         """将按键序列转换为符号序列（用于UI显示）
