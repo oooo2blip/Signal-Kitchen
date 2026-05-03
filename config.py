@@ -25,11 +25,37 @@ PINK = (255, 192, 203)
 INITIAL_LIVES = 3
 MAX_ORDERS = 3
 ORDER_DURATION = 15.0  # 每个订单的持续时间（秒）
-RULE_CHANGE_INTERVAL = 30.0  # 规则变化间隔（秒）
 RULE_CHANGE_NOTICE_DURATION = 2.0  # 规则变化提示持续时间（秒）
 SCORE_PER_ORDER = 100
 COMBO_BONUS_MULTIPLIER = 0.5  # 连击加成乘数
 MAX_COMBO = 10
+
+# 真假规则提示相关
+FALSE_RULE_CHANCE = 0.5  # 50%概率显示错误规则
+RULE_HINT_DURATION = 5.0  # 规则提示显示持续时间
+
+# 连击系统升级
+COMBO_BREAK_DURATION = 5.0  # 连击中断时间（多少秒没操作中断）
+COMBO_MULTIPLIER_BASE = 0.1  # 连击倍率基础值
+MAX_COMBO_MULTIPLIER = 2.0  # 最大连击倍率
+
+# 新订单类型配置
+ORDER_TYPES = ["normal", "reverse", "repeat", "branch"]  # 订单类型
+INITIAL_SPECIAL_ORDER_CHANCE = 0.1  # 初始特殊订单概率
+MAX_SPECIAL_ORDER_CHANCE = 0.4  # 最大特殊订单概率
+
+# 难度动态提升参数
+BASE_ORDER_INTERVAL = 8.0  # 基础订单生成间隔
+MIN_ORDER_INTERVAL = 3.0  # 最小订单生成间隔
+BASE_RULE_CHANGE_INTERVAL = 30.0  # 基础规则变化间隔
+MIN_RULE_CHANGE_INTERVAL = 10.0  # 最小规则变化间隔
+INTERFERENCE_BASE_INTERVAL = 20.0  # 基础干扰间隔
+MIN_INTERFERENCE_INTERVAL = 5.0  # 最小干扰间隔
+
+# UI效果相关
+INPUT_FEEDBACK_DURATION = 0.3  # 输入反馈持续时间
+COMBO_MULTIPLIER_ANIM_DURATION = 0.5  # 连击倍率动画持续时间
+SHAKE_AMPLITUDE = 5  # 错误时震动幅度
 
 # 符号和按键定义
 SYMBOLS = ["切", "翻", "加热", "装盘"]
