@@ -112,22 +112,25 @@ class Game:
         if not self._input_handler.handle_key_press(key, current_time):
             return False
         
-        # 检查是否有订单匹配
-        primary_order = self._order_manager.get_primary_order()
-        if primary_order is None:
+        # 1. 获取所有活跃订单，按长度从长到短排序
+        active_orders = self._order_manager.get_active_orders_sorted_by_length()
+        if not active_orders:
             return False
         
-        # 获取匹配长度的输入序列
-        matching_sequence = self._input_handler.get_matching_sequence_for_order(primary_order)
-        
-        # 检查是否匹配
-        if len(matching_sequence) == primary_order.get_length():
-            matched_order = self._order_manager.check_input_match(
-                matching_sequence, self._rule_manager
-            )
+        # 2. 遍历每个订单，独立检查
+        for order in active_orders:
+            # 3. 为每个订单独立获取与其长度匹配的输入序列（最近的N个输入）
+            matching_sequence = self._input_handler.get_matching_sequence_for_order(order)
             
-            if matched_order:
-                self._handle_order_complete(matched_order)
+            # 4. 检查输入序列长度是否足够
+            if len(matching_sequence) != order.get_length():
+                continue
+            
+            # 5. 检查是否匹配
+            if order.check_match(matching_sequence, self._rule_manager):
+                # 6. 提前返回：一旦找到匹配的订单，立即处理完成并返回
+                order.complete()
+                self._handle_order_complete(order)
                 self._input_handler.clear_input()
                 return True
         
