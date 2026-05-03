@@ -1,0 +1,58 @@
+import pygame
+
+# 窗口配置
+WINDOW_WIDTH = 1200
+WINDOW_HEIGHT = 800
+FPS = 60
+WINDOW_TITLE = "Signal Kitchen"
+
+# 颜色定义
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+GRAY = (128, 128, 128)
+LIGHT_GRAY = (200, 200, 200)
+DARK_GRAY = (64, 64, 64)
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+BLUE = (0, 0, 255)
+YELLOW = (255, 255, 0)
+ORANGE = (255, 165, 0)
+PURPLE = (128, 0, 128)
+CYAN = (0, 255, 255)
+PINK = (255, 192, 203)
+
+# 游戏常量
+INITIAL_LIVES = 3
+MAX_ORDERS = 3
+ORDER_DURATION = 15.0  # 每个订单的持续时间（秒）
+RULE_CHANGE_INTERVAL = 30.0  # 规则变化间隔（秒）
+RULE_CHANGE_NOTICE_DURATION = 2.0  # 规则变化提示持续时间（秒）
+SCORE_PER_ORDER = 100
+COMBO_BONUS_MULTIPLIER = 0.5  # 连击加成乘数
+MAX_COMBO = 10
+
+# 符号和按键定义
+SYMBOLS = ["切", "翻", "加热", "装盘"]
+KEYS = [pygame.K_a, pygame.K_d, pygame.K_w, pygame.K_s]
+KEY_NAMES = {
+    pygame.K_a: "A",
+    pygame.K_d: "D",
+    pygame.K_w: "W",
+    pygame.K_s: "S"
+}
+
+# UI区域配置
+LEFT_PANEL_WIDTH = 250
+RIGHT_PANEL_WIDTH = 250
+CENTER_PANEL_WIDTH = WINDOW_WIDTH - LEFT_PANEL_WIDTH - RIGHT_PANEL_WIDTH
+BOTTOM_PANEL_HEIGHT = 150
+
+# 字体配置
+FONT_SIZE_SMALL = 20
+FONT_SIZE_MEDIUM = 28
+FONT_SIZE_LARGE = 36
+FONT_SIZE_XLARGE = 48
+
+# 订单生成配置
+MIN_ORDER_LENGTH = 2
+MAX_ORDER_LENGTH = 4
