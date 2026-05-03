@@ -134,6 +134,18 @@ class OrderManager:
             return min(active_orders, key=lambda o: o.get_remaining_time())
         return None
     
+    def get_active_orders_sorted_by_length(self):
+        """获取所有活跃订单，按长度从长到短排序
+        
+        Returns:
+            list: 排序后的订单列表（长度相同则按剩余时间从少到多排序）
+        """
+        active_orders = self.get_active_orders()
+        return sorted(
+            active_orders, 
+            key=lambda o: (-o.get_length(), o.get_remaining_time())
+        )
+    
     def check_input_match(self, input_sequence, rule_manager):
         """检查输入序列是否匹配任何活跃订单
         
